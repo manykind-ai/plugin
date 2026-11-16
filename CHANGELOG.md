@@ -20,6 +20,10 @@
 - A cubby belongs to the Agent Service, so every workflow in it reads the
   same cubby (`workflows` data table, `develop/references/cubbies.md`, which
   said "per agent instance").
+- `workflows/references/docs.md`: read a docs page as Markdown (append `.md`
+  to its path) and find pages through the `/llms.txt` index. The developer
+  docs serve both since docs v1.0.0, so the HTML-stripping recipe and the
+  sitemap lookup are gone, and the key pages link to their `.md` files.
 - Evals: `deploy-shared-vault-asks`, `test-vault-loop`, `unit-test-near-miss`,
   `examples-near-miss`. Scenarios that need a project or a shell now say it
   isn't there, and `prompt-tweak-no-file-change` says the workflow is a
