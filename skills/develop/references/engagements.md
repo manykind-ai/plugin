@@ -142,6 +142,45 @@ it out-of-band) and `fetch` for HTTP. Do not expect `ctx.log`/`ctx.fetch`.
   resolved by the platform).
 - `ctx.close(reason?)` → ask the runtime to close this agent.
 
+## Publishing later: timers
+
+**Requires agent-sdk >= 5.15 and a vault with delayed events.** Elsewhere a
+delayed publish throws; it is never sent as an immediate one. Check the
+installed SDK's `PublishOptions` and `VaultHandle` types for the exact
+options and limits.
+
+An agent publishes an event later with `deliverAt` and `key` on
+`ctx.vault.publish`. Use it for reminders, deadlines, follow-ups and retries
+with a gap: the vault holds the event and delivers it to the agent, so no
+process waits.
+
+```ts
+await ctx.vault.publish("reminder_due", { leadId }, {
+  deliverAt: Date.now() + 24 * 60 * 60 * 1000, // epoch ms, at most 30 days ahead
+  key: `reminder:${leadId}`,                    // names the timer within this agent
+  runId,                                        // optional: the run it belongs to
+});
+await ctx.vault.cancel(`reminder:${leadId}`);   // { cancelled: boolean }
+await ctx.vault.cancelRun(runId);               // { cancelled: number }
+```
+
+- **One timer per key.** Publishing again under the same `key` replaces the
+  pending event. Build the key from what the timer is about (`reminder:<id>`),
+  so a rerun replaces its timer instead of adding a second one.
+- **Timers that belong to a run carry its `runId`.** `cancelRun` removes them
+  all at once, the vault drops them when the run ends, and a run holds a
+  limited number of pending timers. A timer with no `runId` lives until it
+  fires or is cancelled.
+- **At least once.** A timer can be delivered twice, and a cancel or replace
+  doesn't stop a delivery already in flight. The handler should be safe to run
+  twice: dedupe on `event.eventId` or `event.metadata.delayed.generation`, or
+  check in a cubby whether the work is already done.
+- **Workflows don't need this.** A workflow's own waits, deadlines, leases and
+  step retries already schedule their wakes this way, under their run.
+- **Tests:** `testPlatform` holds delayed events until `await platform.tick()`
+  delivers the due ones (requires `@manykind-ai/testing` with the same
+  release). Check its installed types for the options.
+
 ## String-literal rules for `@OnEvent` / `ctx.publish`
 
 Event types are plain strings and must **match the schemas declared in

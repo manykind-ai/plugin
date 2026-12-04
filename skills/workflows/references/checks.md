@@ -38,3 +38,9 @@ docs). Prefer executing when it is cheap.
    `@manykind-ai/cli` version (5.0 or newer, the `workflows` skill's CLI
    version), or run `mk <command> --help`. A command the installed
    CLI lacks is a finding, with the upgrade or the console as the fix.
+7. **Timers survive reruns and duplicates.** For each delayed publish
+   (`deliverAt` with `key`): the key is built from what the timer is about,
+   so a rerun replaces it instead of adding a second one; a timer that
+   belongs to a run carries the run's `runId`; and its handler is safe to run
+   twice (delivery is at least once), deduping on the event id or the
+   delayed generation, or on a cubby row.
