@@ -102,6 +102,7 @@ with Web globals plus one Manykind surface, `ctx`.
 |---|---|
 | Orienting in an unfamiliar project | [anatomy.md](./references/anatomy.md) |
 | Writing handlers, lifecycle, multi-engagement, models | [engagements.md](./references/engagements.md) |
+| Publishing an event later: reminders, deadlines, follow-ups, cancelling them | [engagements.md § Publishing later](./references/engagements.md#publishing-later-timers) |
 | Adding or querying persistent state, migrations | [cubbies.md](./references/cubbies.md) |
 | Reading or writing the org memory bank (curators, readers, metrics, `ctx.workspace`) | [memory-bank.md](./references/memory-bank.md) |
 | Shipping a static UI | [widgets.md](./references/widgets.md) |

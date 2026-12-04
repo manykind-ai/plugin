@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- `develop`: publishing later (timers) with `ctx.vault.publish` and
+  `deliverAt` and `key`, `ctx.vault.cancel` and `ctx.vault.cancelRun`, timers
+  that belong to a run, and at-least-once delivery. Requires agent-sdk >= 5.15.
+- `workflows` checks: timers survive reruns and duplicates.
+
 ## 0.1.0
 
 First release of the `manykind` plugin for Claude Code and Codex. Install
