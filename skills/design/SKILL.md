@@ -115,8 +115,8 @@ each value actually lives:
   a setup or config table the workflow reads (a data row);
 - otherwise it is a code constant, changed by a new release;
 - a connector account is chosen when the workflow is connected to the vault,
-  or by a parameter. ROC grants nothing for a connection a parameter chooses:
-  say who grants it.
+  or by a parameter. ROC grants nothing for a connection a parameter chooses
+  unless a literal `connections` list bounds it: say who grants it.
 
 Before you list a parameter, check whether the workflow already reads it from
 data. Don't invent parameters the code doesn't have; "None" is a fine

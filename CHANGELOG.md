@@ -11,7 +11,9 @@
   author-in-code page.
 - `develop`: the anatomy reference tells a workflow's `params` declarations
   from an agent's `params` record.
-- Evals: `parameter-per-vault-design`.
+- `develop`: the workflows-in-code overview lists `params` and `$params`.
+- Evals: `parameter-per-vault-design`; `reverse-engineer-lead-prefilter` no
+  longer fails an accurate note that parameters can be declared.
 
 ## 0.1.0
 
