@@ -38,3 +38,10 @@ docs). Prefer executing when it is cheap.
    `@manykind-ai/cli` version (5.0 or newer, the `workflows` skill's CLI
    version), or run `mk <command> --help`. A command the installed
    CLI lacks is a finding, with the upgrade or the console as the fix.
+7. **Parameters are declared where they are read.** Every `$params.<key>`
+   (and `params.<key>` in a code step or transform) names a parameter the
+   workflow declares; `mk build` refuses one that doesn't. A required
+   parameter with no value fails the run at start, so say who sets it: the
+   vault owner on connect, or the deployment. A connection chosen by a
+   parameter is granted by hand, not by ROC; a missing grant fails the step
+   with `no_access`. Needs `@manykind-ai/agent-sdk >= 5.16.0`.

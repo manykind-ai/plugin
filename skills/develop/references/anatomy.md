@@ -92,6 +92,12 @@ preserves literal types. Key `AgentConfig` fields:
   `"modelAlias"` must enumerate `models` keys). Resolved per Job as
   `manifest defaults ⊕ deployment ⊕ engagement` and surfaced as `ctx.params`.
 - **`settings`** — declared config knobs (`string|number|boolean|url|secret`).
+- **Workflow `params`** (`defineWorkflow`, agent-sdk >= 5.16.0) — a list of
+  declarations, each with `key`, `type` and `setBy` (`"vault"` by default, or
+  `"deployment"`). Not the agent `params` record above: steps read them as
+  `={{ $params.<key> }}`, code steps and transforms as `params.<key>`. No
+  `secret` type, and the names the workflow already carries are reserved; the
+  author-in-code docs page has the list.
 - **`widgets`** — `WidgetDecl[]` (see above).
 - **`requiredScopes`** — vault scopes needed at connection (default `["default"]`).
 - **`idleTimeout`** — duration string (`"30m"` default; `"0s"` disables). Parsed
