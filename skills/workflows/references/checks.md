@@ -38,3 +38,13 @@ docs). Prefer executing when it is cheap.
    `@manykind-ai/cli` version (5.0 or newer, the `workflows` skill's CLI
    version), or run `mk <command> --help`. A command the installed
    CLI lacks is a finding, with the upgrade or the console as the fix.
+7. **Parameters are declared where they are read.** `mk build` refuses a
+   `$params.<key>` template that names no declared parameter. It does not
+   read code: `params.<key>` in a code step or transform is not checked and
+   is `undefined` at run time when undeclared, so check those by reading the
+   step or with a test. A required parameter with no value fails the run at
+   start, so say who sets it: the vault owner on connect, or the deployment.
+   A connection chosen by a parameter is granted by hand, not by ROC, unless
+   a literal `connections` list bounds it (ROC grants those ids); a missing
+   grant fails the step with `no_access`. Needs
+   `@manykind-ai/agent-sdk >= 5.16.0`.

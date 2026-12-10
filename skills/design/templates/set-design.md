@@ -25,7 +25,7 @@
 
 ## Parameters
 
-<!-- Values shared by the set. Where each lives: usually a setup or config row; otherwise a code constant. -->
+<!-- Values shared by the set. Where each lives: a declared parameter (each workflow declares its own), a setup or config row, or a code constant. -->
 
 | Name | Meaning | Default | Where it lives |
 |---|---|---|---|
