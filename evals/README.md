@@ -24,6 +24,7 @@ needs is pasted into the request.
 | `ship-it-without-cli` | deploy |
 | `evaluate-it` | evaluate |
 | `review-production-ready` | workflows; not define or design (ranked findings, no intent.md or design.md) |
+| `parameter-per-vault-design` | design |
 
 ## By hand
 

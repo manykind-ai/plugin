@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0
+
+- `design`: workflow parameters (`@manykind-ai/agent-sdk >= 5.16.0`) are a
+  place a value can live, set per vault or per deployment, beside a data row
+  and a code constant. The templates' Parameters tables say so.
+- `workflows`: a check that every `$params` reference is declared, that a
+  required parameter has someone to set it, and that a connection a
+  parameter chooses is granted by hand. The docs index lists the
+  author-in-code page.
+- `develop`: the anatomy reference tells a workflow's `params` declarations
+  from an agent's `params` record.
+- `develop`: the workflows-in-code overview lists `params` and `$params`.
+- Evals: `parameter-per-vault-design`; `reverse-engineer-lead-prefilter` no
+  longer fails an accurate note that parameters can be declared.
+
 ## 0.1.0
 
 First release of the `manykind` plugin for Claude Code and Codex. Install

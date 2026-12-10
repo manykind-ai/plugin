@@ -36,7 +36,9 @@ A workflow is `export default defineWorkflow({...})` (from
 - `goal` and `card`;
 - `nodes` and `edges`;
 - `cubbies` (each with its own migrations folder);
-- optionally `models` and `schedules`.
+- optionally `models` and `schedules`;
+- optionally `params` (agent-sdk >= 5.16.0): the workflow's parameters, each
+  set per vault or per deployment (`develop`'s anatomy reference).
 
 Field names come from `mk schema workflow-spec` or the installed
 `define-workflow` types.
@@ -46,7 +48,8 @@ Field names come from `mk schema workflow-spec` or the installed
 - **Gates** (`when`) are checked in declaration order, and the first one that
   passes wins. Make branches mutually exclusive, and say so in a comment.
 - **Expressions:** `={{ $json.x }}` reads the current item, and `$runId` is the
-  run.
+  run. `={{ $params.<key> }}` reads a declared parameter (agent-sdk >= 5.16.0),
+  and code and transform bodies read it as `params.<key>`.
   - In SQL steps, every run value is a **bound `?` argument**. Never splice
     one into the SQL text. Only build-time constants may be part of the SQL
     string.

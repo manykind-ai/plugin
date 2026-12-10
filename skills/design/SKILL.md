@@ -102,13 +102,21 @@ Then name the new migrations in order. Shipped ones are never edited. For the
 rows and who accepts them. "None" is a fine answer.
 
 **Parameters.** Values an operator might change without changing the logic:
-thresholds, channels, scoring rules per segment, model choice. The SDK has
-no workflow-level parameter declaration today, so record where each value
-actually lives:
-- a value per campaign, per segment or per vault usually lives in a setup or
-  config table the workflow reads (a data row);
+thresholds, channels, scoring rules per segment, model choice. Record where
+each value actually lives:
+- a **declared workflow parameter** (`@manykind-ai/agent-sdk >= 5.16.0`): one
+  value per vault (`setBy: "vault"`, asked when the workflow is connected) or
+  per deployment (`setBy: "deployment"`). Steps read it as
+  `={{ $params.<key> }}`, code steps and transforms as `params.<key>`. Check
+  the project's SDK version before proposing one, and read the rules (no
+  secrets, not in SQL text or edge gates, reserved names) on the
+  author-in-code docs page (`references/docs.md` in the `workflows` skill);
+- a value per campaign or per segment, or one that changes per run, lives in
+  a setup or config table the workflow reads (a data row);
 - otherwise it is a code constant, changed by a new release;
-- a connector account is chosen when the workflow is connected to the vault.
+- a connector account is chosen when the workflow is connected to the vault,
+  or by a parameter. ROC grants nothing for a connection a parameter chooses
+  unless a literal `connections` list bounds it: say who grants it.
 
 Before you list a parameter, check whether the workflow already reads it from
 data. Don't invent parameters the code doesn't have; "None" is a fine

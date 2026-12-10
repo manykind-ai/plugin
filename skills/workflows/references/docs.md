@@ -36,6 +36,7 @@ When the docs and `--help` disagree, trust `--help`.
 |---|---|
 | What a workflow is: graph, carried item, runs, versions | https://developers.manykind.ai/agents/workflows/overview/ |
 | Every step kind and its params | https://developers.manykind.ai/agents/workflows/steps/ |
+| Authoring a workflow in code, including its parameters | https://developers.manykind.ai/agents/workflows/author-in-code/ |
 | Triggers: events, schedules, webhooks, connectors | https://developers.manykind.ai/agents/workflows/triggers/ |
 | Cubbies | https://developers.manykind.ai/agents/building-blocks/cubbies/ |
 | Cubby schema and migrations | https://developers.manykind.ai/agents/building-blocks/cubby-schema/ |

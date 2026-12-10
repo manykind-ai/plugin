@@ -21,9 +21,9 @@
 
 ## Parameters
 
-<!-- Values someone can change without editing the logic. The SDK has no workflow-level parameter declaration: say where each value lives. "None" is valid. -->
+<!-- Values someone can change without editing the logic. Say where each lives. "None" is valid. -->
 
-| Name | Meaning | Default | Where it lives (a data row such as per campaign, or a code constant) |
+| Name | Meaning | Default | Where it lives (a declared parameter set per vault or per deployment, a data row such as per campaign, or a code constant) |
 |---|---|---|---|
 |  |  |  |  |
 
