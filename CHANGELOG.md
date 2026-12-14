@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- `deploy`: the credentials reference no longer mentions `mk push --kind
+  external`. Manykind no longer runs external (A2A) agents.
+
 ## 0.2.0
 
 - `design`: workflow parameters (`@manykind-ai/agent-sdk >= 5.16.0`) are a
