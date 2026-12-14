@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- `deploy`: the credentials reference no longer mentions `mk push --kind
+  external`. Manykind no longer runs external (A2A) agents.
+
 ## 0.2.1
 
 - `develop`: the memory bank reference says the bank records who wrote a
