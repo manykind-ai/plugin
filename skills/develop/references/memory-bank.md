@@ -128,10 +128,13 @@ const res = await ctx.memory.propose({
   or a record a person decided all look the same as success. `propose` reads
   the record and each edge back, and throws **`MemoryError` with `code:
   "NOT_LANDED"`** when the bank does not show them. Never trust a write ack.
-- **It fills these props for you:** `run_id` (the job), `revision` (from the
-  id), and `curator` (`<agent>@<version>`, which `mk build` bakes into the
-  bundle; override it with `opts.curator`). Never set `reviewed_by` or
-  `reviewed_at`: the store writes them when a person decides.
+- **It fills `revision` (from the id) for you.** Who wrote the record and in
+  which run are not props: the bank records them itself, from your run's
+  credentials, as `originRun` (`run:<jobId>`) and `writer`
+  (`agent:<agentId>`) on the record (`@manykind-ai/agent-sdk >= 5.17.0`;
+  older versions filled `run_id` and `curator` props, and `opts.curator` is
+  now ignored). Never set `reviewed_by` or `reviewed_at`: the store writes
+  them when a person decides.
 - **Edges:** `supersedes`, `derivedFrom[]`, `about[]` and `involves[]`. `in` is
   the new record and `out` is the target, so the edges read
   `new --supersedes--> old` and `claim --derived_from--> evidence`.
@@ -213,7 +216,11 @@ if (rec?.status === "accepted") { /* act on it */ }
   - `types` (up to 10) and `domains` (up to 20) narrow the read, inside what
     your connection may see. They never widen it.
   - `include` adds `body` (cut to `bodyChars`), `props`, `created_at`,
-    `updated_at`, or `review` (the stamp: `reviewedBy` / `reviewedAt`).
+    `updated_at`, `review` (the stamp: `reviewedBy` / `reviewedAt`), or
+    `provenance` (`originRun` / `writer`: the run and the writer of the last
+    write; `record()` always returns them; agent-sdk >= 5.17.0). A `writer`
+    starting `legacy:` was copied from an old record's props and is not
+    vouched for.
   - `idPrefix`, and `domains` on `list`, need vault-api with C3. On an older
     server the call throws `UNSUPPORTED`.
 - **Read narrowly, then use what you read.** Targeted reads draw `used` edges

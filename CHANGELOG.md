@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- `develop`: the memory bank reference says the bank records who wrote a
+  record and in which run (`originRun`, `writer`, `include: ["provenance"]`,
+  `@manykind-ai/agent-sdk >= 5.17.0`), and that `propose` no longer fills
+  `run_id` and `curator`.
+
 ## 0.2.0
 
 - `design`: workflow parameters (`@manykind-ai/agent-sdk >= 5.16.0`) are a
