@@ -106,7 +106,7 @@ with Web globals plus one Manykind surface, `ctx`.
 | Orienting in an unfamiliar project | [anatomy.md](./references/anatomy.md) |
 | Writing handlers, lifecycle, multi-engagement, models | [engagements.md](./references/engagements.md) |
 | Adding or querying persistent state, migrations | [cubbies.md](./references/cubbies.md) |
-| Reading or writing the org memory bank (curators, readers, metrics, `ctx.workspace`) | [memory-bank.md](./references/memory-bank.md) |
+| Reading or writing the org memory bank (typed records, curators, readers, measures, `ctx.workspace`) | [memory-bank.md](./references/memory-bank.md) |
 | Shipping a static UI | [widgets.md](./references/widgets.md) |
 | Writing tests | [testing.md](./references/testing.md) |
 | Debugging a build failure or a lint error | [constraints.md](./references/constraints.md) |
@@ -130,10 +130,12 @@ with Web globals plus one Manykind surface, `ctx`.
   Ask who reads the data later.
   - Only this agent service: a cubby.
   - Another agent service: `ctx.workspace`.
-  - Accepted organisational knowledge: a curator proposes it with
-    `ctx.memory.propose`, and a person accepts it.
+  - Organisational knowledge: a curator files it with `ctx.memory.propose`,
+    as a record of a certified type. A person certifies the type, not the
+    record.
 
-  Workflows don't write the bank. The alias `"memory"` is reserved, and
+  Workflows write their own cubby; a `remember` step needs a literal certified
+  `type`. The alias `"memory"` is reserved, and
   `mk build` warns about a cubby that uses it. Minimum versions are given in
   memory-bank.md.
 - **Migrations are append-only.** Add the next numbered file and never edit

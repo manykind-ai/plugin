@@ -20,8 +20,8 @@
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-<!-- Memory bank: which conclusions a curator should propose from these rows, and who accepts them. "None" is a valid answer.
-     A workflow that reads with `recall` sees only accepted records, never another workflow's cubby rows directly. -->
+<!-- Memory bank: which conclusions a curator should propose from these rows, and as which certified type. "None" is a valid answer.
+     A workflow that reads with `recall` sees only live records, never another workflow's cubby rows directly. -->
 
 ## Parameters
 

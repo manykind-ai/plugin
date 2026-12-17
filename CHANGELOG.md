@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0
+
+Needs the `@manykind-ai/agent-sdk` and `@manykind-ai/testing` releases that
+ship typed-only memory (minimum: the `@manykind-ai/agent-sdk` release that
+ships typed-only memory). Older SDKs still have `accepted`, `proposed`,
+`domain` and the metric APIs; stay on plugin 0.2.1 for them.
+
+- `develop`: the memory bank reference is rewritten for the typed bank:
+  every record is of a certified type in a pack bound to its scope; statuses
+  are `live`, `superseded` and `retired`; ids are `<type>:<key>`; `propose`
+  updates in place when `source_hash` changes; `describe()`, `query()` and
+  `patch()`; the `remember` step's literal certified `type`; certified
+  measures replace metrics. `domain` is gone.
+- `develop`: the testing reference covers the typed fake bank (`memory.types`,
+  `memory.packs`, `setStatus`, `failRead`); `accept`, `reject` and
+  `seed({ status: "proposed" })` are gone.
+- `develop`: the engagements and skill text list the typed `ctx.memory`
+  methods and drop `proposeMetric`, `proposeObservation`, `metric` and
+  `metrics`.
+- `design`: the memory-bank prompt asks which certified type a curator files
+  a conclusion as, and no longer asks who accepts it.
+- `workflows`: a `recall` step sees live records; the cubby-versus-bank check
+  and the sets reference say a curator files the records.
+- Evals: the review and set graders follow the new wording.
+
 ## 0.2.1
 
 - `develop`: the memory bank reference says the bank records who wrote a

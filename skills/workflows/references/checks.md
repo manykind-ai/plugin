@@ -20,8 +20,8 @@ docs). Prefer executing when it is cheap.
    writer stores every column the reader selects. A reader in another agent
    service can't read the writer's cubby; that table belongs in a workspace.
 3. **Cubby versus memory bank.** Workflows write cubbies (or a workspace
-   table). Curators propose memory-bank records from those rows, and a person
-   accepts them. A `recall` step sees only accepted records, so it never sees
+   table). Curators file memory-bank records of certified types from those rows. A
+   `recall` step sees only live records, so it never sees
    another workflow's fresh cubby rows. A step that needs them now reads the
    table.
 4. **A failure mid-run.** For each external call (`action`, `model`,
