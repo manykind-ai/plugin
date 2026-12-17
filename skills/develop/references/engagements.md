@@ -128,8 +128,8 @@ it out-of-band) and `fetch` for HTTP. Do not expect `ctx.log`/`ctx.fetch`.
     `patch(...)` write records of a *certified* type. `propose` updates in
     place and reads the write back, throwing `MemoryError` `NOT_LANDED` if it
     didn't stick.
-  - **Numbers are certified measures,** read with `query`. There is no
-    `metric` / `metrics`.
+  - **Measures are read by name in ROC, dashboards and views; in code,
+    compute with SQL through `query`.** There is no `metric` / `metrics`.
   - **Workflows write their own cubby table,** not the bank.
   - Errors are `MemoryError` with a `code`.
   - Full guide: [memory-bank.md](./memory-bank.md).

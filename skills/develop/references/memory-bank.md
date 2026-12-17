@@ -204,18 +204,20 @@ read from the type views.
 
 ```ts
 const bank = await ctx.memory.describe();            // the measures and their dimensions
-const { columns, rows } = await ctx.memory.query(
+const { rows, truncated } = await ctx.memory.query(
   "SELECT stage, COUNT(*) AS n FROM lead WHERE scope = :scope GROUP BY stage",
   { scope: "gtm" },
 );
 ```
 
 - **`query` takes one read-only `SELECT` over the views,** values bound as
-  `:name`. It sees only what the asking person may see. Name the type
+  `:name`, and resolves `{ rows, truncated }`: one object per row, keyed by
+  column. `truncated: true` means the row cap cut the answer.
+  It sees only what the asking person may see. Name the type
   (`FROM lead`), never a table; `<type>_history` holds superseded and retired
   rows. Use `describe()` for the view columns.
-- **A number someone will rely on is a certified measure,** not ad-hoc SQL in
-  a workflow. Say so in `design.md`.
+- **Measures are read by name in ROC, dashboards and views; in code, compute
+  with SQL through `query`.**
 - **To store a statement derived from numbers** ("segment X converts 2x
   better"), `propose` it with `derivedFrom` pointing at the evidence. The
   number stays in the views.

@@ -13,6 +13,10 @@ ships typed-only memory). Older SDKs still have `accepted`, `proposed`,
   updates in place when `source_hash` changes; `describe()`, `query()` and
   `patch()`; the `remember` step's literal certified `type`; certified
   measures replace metrics. `domain` is gone.
+- `develop`: `query()` resolves `{ rows, truncated }` with one object per
+  row (`truncated` means the row cap cut the answer); measures are read by
+  name in ROC, dashboards and views, and code computes with SQL through
+  `query`.
 - `develop`: the testing reference covers the typed fake bank (`memory.types`,
   `memory.packs`, `setStatus`, `failRead`); `accept`, `reject` and
   `seed({ status: "proposed" })` are gone.
