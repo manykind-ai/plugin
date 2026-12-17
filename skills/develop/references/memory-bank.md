@@ -147,6 +147,10 @@ const res = await ctx.memory.propose({
   | an event already stored | nothing: an event is written once | `unchanged` |
 
   A curator keeps the stored record's scope, privacy and status.
+- **A curator connection's (harvester or analyzer) write, `propose` or
+  `patch`, only adds the props a stored thing lacks; it never overwrites a
+  stored thing's props.** A thing whose fields change must be written by a
+  connection without a curator role.
 - **Reworded text over the same inputs never rewrites.** `source_hash` must
   fingerprint the inputs (the rows or evidence ids you read, and the config
   that shaped the claim), never the generated text. `sourceHash(x)` gives
@@ -173,7 +177,8 @@ const res = await ctx.memory.propose({
 - **Some types are not a curator's to write.** `propose` refuses `run`,
   `outcome`, `person` and `domain`. The bank itself answers `PLATFORM_RESERVED`
   to a `run:` id or run edge, and `OWNER_RESERVED` (403) to a `person` record,
-  which is the vault owner's. `metric` and `obs` are reserved names: no record
+  which is the vault owner's. The SDK raises that as `code: "WRITE_REFUSED"`
+  with `serverCode: "OWNER_RESERVED"`. `metric` and `obs` are reserved names: no record
   carries those ids.
 - **Helpers:** `parseRecordId`, `sourceHash`, exported from
   `@manykind-ai/agent-sdk`.
@@ -194,7 +199,10 @@ await ctx.memory.patch({
 
 All nodes and edges land, or none. Every node's type must be certified and
 admitted in the scope. A patch that drafts a type and writes nodes of it in the
-same call is refused: certify first, then write. `MemoryPatchNode` and `MemoryPatchEdge` in the installed types give the shapes.
+same call is refused: certify first, then write. From a curator connection
+(harvester or analyzer), a node naming a stored thing only adds the props it
+lacks and never overwrites one; write changing fields from a connection
+without a curator role. `MemoryPatchNode` and `MemoryPatchEdge` in the installed types give the shapes.
 
 ## Numbers: measures replace metrics
 
@@ -264,7 +272,7 @@ code, and read the installed `MemoryErrorCode` type for the full list.
 | `PROP_INVALID` / `EDGE_UNDECLARED` | a prop or edge the type does not declare, a required prop missing, or a wrong value | fix the input to match `describe()` |
 | `ONTOLOGY_STALE` | the ontology changed under the write; nothing was written | `describe()` again, merge, retry |
 | `NOT_LANDED` | acked but not kept (`err.current` is what the bank shows) | check the scope, the privacy against the run initiator's ceiling |
-| `WRITE_REFUSED` | 403 from a policy or role rule, or privacy above the ceiling (`err.serverCode === "PRIVACY_ABOVE_CEILING"`) | change the connection's role, or classify the record at most as high as the initiator's ceiling |
+| `WRITE_REFUSED` | 403 from a policy or role rule, privacy above the ceiling (`err.serverCode === "PRIVACY_ABOVE_CEILING"`), or a `person` record, which is the vault owner's (`err.serverCode === "OWNER_RESERVED"`) | change the connection's role, classify the record at most as high as the initiator's ceiling, or leave `person` records to the owner |
 | `SCOPE_DENIED` | the scope is not one your connection writes | write to a scope the connection holds |
 | `PLATFORM_RESERVED` | a `run:` id, run edge or run metric: the platform's | don't write it |
 | `NO_INITIATOR` | the run has no initiator, so no ceiling (Slack or webhook runs can be like this) | run from an event a person published, or a schedule |

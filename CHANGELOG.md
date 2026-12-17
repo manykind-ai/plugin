@@ -17,6 +17,9 @@ ships typed-only memory). Older SDKs still have `accepted`, `proposed`,
   row (`truncated` means the row cap cut the answer); measures are read by
   name in ROC, dashboards and views, and code computes with SQL through
   `query`.
+- `develop`: a curator connection's `propose` or `patch` only adds the props
+  a stored thing lacks and never overwrites them; `OWNER_RESERVED` surfaces
+  as `WRITE_REFUSED` with `serverCode: "OWNER_RESERVED"`.
 - `develop`: the testing reference covers the typed fake bank (`memory.types`,
   `memory.packs`, `setStatus`, `failRead`); `accept`, `reject` and
   `seed({ status: "proposed" })` are gone.
