@@ -123,7 +123,7 @@ const res = await ctx.memory.propose({
     source: "cubby:gtm/_shared/reviews",      // required on the type: what you read
     source_hash: sourceHash(inputRows),        // required on the type: fingerprint of the INPUTS
   },
-  derivedFrom: ["document:handbook/hiring"],  // edges: this --derived_from--> each
+  derivedFrom: ["document:hiring:handbook"],  // edges: this --derived_from--> each
 });
 // res.outcome: "written" | "updated" | "unchanged"; res.id
 ```
@@ -173,9 +173,11 @@ const res = await ctx.memory.propose({
 
 - **The shape is `<type>:<key>`.** The prefix must be the record's type; the
   SDK refuses a mismatch before sending (`INVALID`).
-- **No scope in an id.** Scope is a column.
+- **Scope is a column.** Read it from the record, never from the id. Company
+  docs mirrored from the memory bank happen to put their scope in the key
+  (`document:<scope>:<slug>`), so two scopes can hold the same path.
 - **Some types are not a curator's to write.** `propose` refuses `run`,
-  `outcome`, `person` and `domain`. The bank itself answers `PLATFORM_RESERVED`
+  `outcome` and `person`, and `domain`, which is only a reserved name now. The bank itself answers `PLATFORM_RESERVED`
   to a `run:` id or run edge, and `OWNER_RESERVED` (403) to a `person` record,
   which is the vault owner's. The SDK raises that as `code: "WRITE_REFUSED"`
   with `serverCode: "OWNER_RESERVED"`. `metric` and `obs` are reserved names: no record
