@@ -43,7 +43,7 @@ workflow run ──writes──▶ its own cubby table (raw, transient)
 | A workflow (or an agent doing work) | `ctx.cubby(alias)` for your own rows, or `ctx.workspace(alias)` to leave rows for a curator in another agent service | `ctx.memory.upsert`; a `remember` step unless the value really is a fact for the bank |
 | A **harvester** (statements, findings, decisions) | `ctx.memory.propose(...)`, or `ctx.memory.patch(...)` for typed nodes and edges in one transaction | `ctx.memory.upsert` |
 | An **analyzer** (counts, rates) | `propose` a record of a certified type, or let a **measure** compute it from the views | `proposeMetric` / `proposeObservation` (removed) |
-| A **reader** | `ctx.memory.search` / `list` / `get` / `query` / `describe`, or a `recall` step | reading a curator's cubby |
+| A **reader** | `ctx.memory.search` / `list` / `record` / `neighbours` / `query` / `describe`, or a `recall` step | reading a curator's cubby |
 
 ## First call: `describe()`
 
@@ -58,10 +58,10 @@ const note = await ctx.memory.describe({ types: ["note"] });
 
 The `core` pack is in every vault and every scope: `note`, `person`, `run`,
 `goal`, `outcome`, `document` and `document_section`. Other types are the
-vault's own. If the type you need does not exist, say so in `design.md`: a
-person has to draft and certify it (`ontology_define`, then `ontology_certify`)
-before any agent can write it. A curator can draft one with `patch`, but a
-draft takes no writes.
+vault's own. If the type you need does not exist, say so in `design.md`.
+Anyone who may write the bank can draft it (`ontology_define`, or `types` on
+`patch`), but a draft takes no writes: a person (the vault owner or an admin)
+must certify it (`ontology_certify`) before any agent can write records of it.
 
 ## Workflows: write your own cubby table
 
@@ -170,8 +170,11 @@ const res = await ctx.memory.propose({
 - **The shape is `<type>:<key>`.** The prefix must be the record's type; the
   SDK refuses a mismatch before sending (`INVALID`).
 - **No scope in an id.** Scope is a column.
-- **Platform types are refused to curators:** `run`, `outcome`, `person`.
-  `metric` and `obs` are reserved names: no record carries those ids.
+- **Some types are not a curator's to write.** `propose` refuses `run`,
+  `outcome`, `person` and `domain`. The bank itself answers `PLATFORM_RESERVED`
+  to a `run:` id or run edge, and `OWNER_RESERVED` (403) to a `person` record,
+  which is the vault owner's. `metric` and `obs` are reserved names: no record
+  carries those ids.
 - **Helpers:** `parseRecordId`, `sourceHash`, exported from
   `@manykind-ai/agent-sdk`.
 
@@ -181,6 +184,7 @@ const res = await ctx.memory.propose({
 await ctx.memory.patch({
   scope: "gtm", privacy: "internal",
   patch: {
+    // "account" is a placeholder: use a certified type from describe(), with its key props
     nodes: [{ ref: "a", type: "account", key: { ref: "acme" }, props: { name: "Acme" } }],
     edges: [/* { from: "a", type: "<declared edge>", to: { ref } or { type, key } } */],
   },
@@ -225,17 +229,17 @@ const hits = await ctx.memory.search("pricing objection", {
   types: ["note"], limit: 10, include: ["props"],
 });                                      // live records; props need exactly one type
 const page = await ctx.memory.list({ types: ["note"] });    // newest first, page.cursor
-const rec = await ctx.memory.get("note:hiring-icp");        // one record or null; ANY status
+const rec = await ctx.memory.record("note:hiring-icp");     // one typed record or null; ANY status
 if (rec?.status === "live") { /* act on it */ }
 ```
 
 - **Default: live records only.** Pass `statuses` only to show superseded or
   retired items, labelled as such.
-- **`get(id)` and `neighbours(id)` return any status.** Check `status` before
+- **`record(id)` and `neighbours(id)` return any status.** Check `status` before
   acting on a record you reached by id or by edge.
 - **`include: ["props"]` needs exactly one entry in `types`.** So does a
   person filter (`actor`, `initiator`, `person`) on `list`. For many types at
-  once, `get` by id.
+  once, read each record with `record(id)`.
 - **Other `include` values:** `body` (cut to `bodyChars`), `created_at` (not
   on `search`), `updated_at`, `provenance`.
 - **Read narrowly, then use what you read.** Targeted reads draw `used` edges

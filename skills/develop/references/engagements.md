@@ -121,8 +121,9 @@ it out-of-band) and `fetch` for HTTP. Do not expect `ctx.log`/`ctx.fetch`.
 - `ctx.memory` → the org memory bank, typed only (**needs the agent-sdk
   release that ships typed-only memory**).
   - **Readers:** `search(match, { types, statuses, include, limit })`,
-    `list({ types, statuses, include, limit, cursor })`, `get(id)`,
-    `describe()` and `query(sql, params)`. **Live records by default.**
+    `list({ types, statuses, include, limit, cursor })`, `record(id)`
+    (one record or null, any status), `neighbours(id)`, `describe()` and
+    `query(sql, params)`. **Live records by default.**
   - **Curators (harvester / analyzer connections only):** `propose(...)` and
     `patch(...)` write records of a *certified* type. `propose` updates in
     place and reads the write back, throwing `MemoryError` `NOT_LANDED` if it
