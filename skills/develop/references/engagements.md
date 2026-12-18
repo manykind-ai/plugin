@@ -118,20 +118,20 @@ it out-of-band) and `fetch` for HTTP. Do not expect `ctx.log`/`ctx.fetch`.
   **Finding models:** browse the available models and copy a model's `ref` from
   **ROC** (there's no CLI command to list them). Paste it into `models` in
   `manykind.config.ts` — `models: { llm: "<ref-from-ROC>" }` — then run `mk typegen`.
-- `ctx.memory` → the org memory bank.
-  - **Readers:** `search(match, { types, domains, statuses, include, limit })`,
-    `list({ types, domain, statuses, include, limit, cursor })` and
-    `record(id)`. All return typed `MemoryRecord`s, **accepted by default**.
+- `ctx.memory` → the org memory bank, typed only (**needs the agent-sdk
+  release that ships typed-only memory**).
+  - **Readers:** `search(match, { types, statuses, include, limit })`,
+    `list({ types, statuses, include, limit, cursor })`, `record(id)`
+    (one record or null, any status), `neighbours(id)`, `describe()` and
+    `query(sql, params)`. **Live records by default.**
   - **Curators (harvester / analyzer connections only):** `propose(...)` and
-    `proposeMetric(...)` / `proposeObservation(...)`. They always write
-    proposed, read back, and throw `MemoryError` `NOT_LANDED` if a write
+    `patch(...)` write records of a *certified* type. `propose` updates in
+    place and reads the write back, throwing `MemoryError` `NOT_LANDED` if it
     didn't stick.
-  - **Measured metrics:** `metric(id)` / `metrics({ domain })`, labelled
-    "measured, not reviewed".
-  - **Workflows don't write the bank.** They write their own cubby table.
-  - Errors are `MemoryError` with a `code`. A 403 for privacy above the run
-    initiator's ceiling is `WRITE_REFUSED` with `serverCode:
-    "PRIVACY_ABOVE_CEILING"`.
+  - **Measures are read by name in ROC, dashboards and views; in code,
+    compute with SQL through `query`.** There is no `metric` / `metrics`.
+  - **Workflows write their own cubby table,** not the bank.
+  - Errors are `MemoryError` with a `code`.
   - Full guide: [memory-bank.md](./memory-bank.md).
 - `ctx.workspace(alias, { scope? })` → the scope's shared `_shared` cubby
   (same `query`/`exec` as `ctx.cubby`). This is where a workflow leaves rows

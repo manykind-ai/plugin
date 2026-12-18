@@ -17,7 +17,7 @@
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-<!-- Memory bank: which conclusions a curator should propose from these rows, and who accepts them. "None" is a valid answer. -->
+<!-- Memory bank: which conclusions a curator should propose from these rows, and as which certified type. "None" is a valid answer. -->
 
 ## Parameters
 
