@@ -83,7 +83,7 @@ mk push --vault <vaultId> --vault-scope <scope> \
 Flags:
 
 - `--vault <vaultId>` + `--vault-scope <scope>` (both REQUIRED for this path).
-  `--vault-scope`, not `--scope` — `--scope` belongs to `--kind external`.
+  `--vault-scope`, not `--scope`.
 - Exactly one credential: `--secret-phrase <phrase>` / `$MANYKIND_VAULT_SECRET_PHRASE`
   (the user's own wallet key, always signed as ed25519)
   or `--vault-token <token>` / `$MANYKIND_VAULT_TOKEN` (wallet-api bearer token).
@@ -96,8 +96,7 @@ Flags:
 - `--agent <id>`, `--out <dir>` — as on the bucket path.
 - Refused with `--vault`: `--bucket`, `--access-token`, `--preset`,
   `--endpoint`, `--cdn`, `--subject-phrase`. Refused without it: `--vault-scope`, `--vault-api`,
-  `--vault-token`. All vault flags are refused under
-  `--kind external`.
+  `--vault-token`.
 
 The CLI uploads the version's files with the manifest **unstamped** (no
 `bundle` / widget `dag`); vault-api stamps the CIDs and returns the stored
