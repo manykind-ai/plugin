@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.3.0
+
+Needs `@manykind-ai/agent-sdk` >= 6.0.0 and `@manykind-ai/testing` >= 5.0.0,
+the releases that ship typed-only memory. Older SDKs still have `accepted`, `proposed`,
+`domain` and the metric APIs; stay on plugin 0.2.3 for them.
+
+- `develop`: the memory bank reference is rewritten for the typed bank:
+  every record is of a certified type in a pack bound to its scope; statuses
+  are `live`, `superseded` and `retired`; ids are `<type>:<key>`; `propose`
+  updates in place when `source_hash` changes; `describe()`, `query()` and
+  `patch()`; the `remember` step's literal certified `type`; certified
+  measures replace metrics. `domain` is gone.
+- `develop`: `query()` resolves `{ rows, truncated }` with one object per
+  row (`truncated` means the row cap cut the answer); measures are read by
+  name in ROC, dashboards and views, and code computes with SQL through
+  `query`.
+- `develop`: a curator connection's `propose` or `patch` only adds the props
+  a stored thing lacks and never overwrites them; `OWNER_RESERVED` surfaces
+  as `WRITE_REFUSED` with `serverCode: "OWNER_RESERVED"`.
+- `develop`: `NOT_LANDED` also means an edge points at a record the bank
+  doesn't hold or can't show; link only to records already written.
+- `develop`: the testing reference covers the typed fake bank (`memory.types`,
+  `memory.packs`, `setStatus`, `failRead`); `accept`, `reject` and
+  `seed({ status: "proposed" })` are gone.
+- `develop`: the engagements and skill text list the typed `ctx.memory`
+  methods and drop `proposeMetric`, `proposeObservation`, `metric` and
+  `metrics`.
+- `design`: the memory-bank prompt asks which certified type a curator files
+  a conclusion as, and no longer asks who accepts it.
+- `workflows`: a `recall` step sees live records; the cubby-versus-bank check
+  and the sets reference say a curator files the records.
+- Evals: the review and set graders follow the new wording.
+- `develop`: the memory bank reference names pack types and measures in full
+  (`claims.case`), quotes them in SQL (`FROM "claims.case"`) and explains
+  `local` and `NAME_AMBIGUOUS`.
+- `develop`: keyed pack records take their id from `recordId(type, key)`, or
+  from `propose` when `id` is left out; a wrong id is refused.
+- `develop`: a new History section covers the `<type>_versions` and
+  `<type>__<edge>_versions` views, the as-of query, and that a delete erases
+  history. It also notes that `memory_verify` is REST only and the vault
+  owner's, and that certify, deprecate and retire are not on MCP.
+
 ## 0.2.3
 
 - `deploy`: confirm by target, not by command. Every target counts as shared

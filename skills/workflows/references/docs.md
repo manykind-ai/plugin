@@ -43,5 +43,5 @@ When the docs and `--help` disagree, trust `--help`.
 | Eval reference | https://developers.manykind.ai/reference/eval.md |
 
 The memory bank page may lag behind the SDK. The rule that holds regardless:
-the bank is curated. Workflows don't write it; a curator proposes records and
-a person accepts them.
+the bank is typed. Every record is of a certified type; workflows don't write
+it by default, and a curator files records.

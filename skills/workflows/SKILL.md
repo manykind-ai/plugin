@@ -79,7 +79,7 @@ into the other.
   | Reads or writes the workflow's SQL store | `cubbyQuery` / `cubbyExec` |
   | Does one thing in an external system (send Slack, send email) | `action` through a vault connector. Credentials never reach the workflow |
   | Tells the rest of the platform something happened | `publish` (an event) |
-  | Reads accepted organisational knowledge | `recall` |
+  | Reads organisational knowledge (live records) | `recall` |
   | Fans out per item, branches, or waits for branches | `split`/`aggregate`, `branch`, `join` |
   | Calls another workflow as a sub-run | `workflow` |
   | Ends the run with its Result | `output` |
@@ -106,7 +106,7 @@ into the other.
 |---|---|---|
 | **Cubby** (SQLite, per agent service) | The agent service, so every workflow in it can read and write it | The rows the workflow produces and reads back: decisions, outcomes, state between runs. Another workflow in the same agent service reads them directly |
 | **Workspace** (`ctx.workspace`, per vault scope) | Everyone authorised in the scope | Rows another agent service must read, for example a curator in another service |
-| **Memory bank** (per vault) | The organisation | *Accepted* knowledge (principles, findings, metrics), typed and linked, with privacy on every record |
+| **Memory bank** (per vault) | The organisation | *Typed* knowledge (records of certified types, such as notes and findings), linked, with privacy on every record. Numbers are certified measures |
 | **Connector** (Slack, email, CRM…) | The external system | Where people see the outcome. Not a database to query later |
 
 Rules that keep data usable later:
@@ -125,10 +125,11 @@ Rules that keep data usable later:
   applies migrations in order on every instance.
 - **Workflows don't write the memory bank directly.** A workflow writes its own
   cubby or a workspace table. A *curator* agent (a harvester or an analyzer)
-  proposes records from those rows, and a person accepts them. `remember` and
-  `relate` steps in a workflow are discouraged, and newer SDKs warn on them.
-  So a `recall` step doesn't see another workflow's cubby rows until they have
-  been proposed and accepted; to use them right away, read the table. The
+  files records of certified types from those rows. `remember` and `relate`
+  steps in a workflow are discouraged, and newer SDKs warn on them; a
+  `remember` step needs a literal certified `type`. So a `recall` step doesn't
+  see another workflow's cubby rows until a curator has filed them; to use
+  them right away, read the table. The
   details are in the `develop` skill's memory-bank reference.
 - The runner keeps its own internal `runs` table. Don't read it or build on
   it.
