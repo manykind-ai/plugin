@@ -72,8 +72,7 @@ with [checks.md](./checks.md), and record every mismatch as an open question:
 - A table nobody reads is either a missing reader or a table to drop.
 
 **Cubby versus memory bank.** Workflows write cubbies (or a workspace table).
-They don't write the memory bank: a curator proposes records from those rows,
-and a person accepts them. So a workflow that reads with a `recall` step sees
-another workflow's output only after a curator has proposed it and someone
-has accepted it. If the next stage needs the rows right away, read the cubby
+They don't write the memory bank: a curator files records of certified types from
+those rows. So a workflow that reads with a `recall` step sees another
+workflow's output only after a curator has filed it. If the next stage needs the rows right away, read the cubby
 table with `cubbyQuery`, not the bank.

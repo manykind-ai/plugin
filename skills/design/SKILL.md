@@ -99,7 +99,7 @@ duplicate.
 
 Then name the new migrations in order. Shipped ones are never edited. For the
 **memory bank**, say which conclusions a curator should propose from these
-rows and who accepts them. "None" is a fine answer.
+rows, and as which certified type (a person certifies the type). "None" is a fine answer.
 
 **Parameters.** Values an operator might change without changing the logic:
 thresholds, channels, scoring rules per segment, model choice. Record where
@@ -145,7 +145,7 @@ Prefer reading accumulated, keyed data to chaining workflows per item.
   design change.
 - **Choose the smallest store that fits.** Use the cubby for the workflow's
   own rows, a workspace for rows another service must read, and the memory
-  bank only for curated, accepted knowledge.
+  bank only for curated knowledge, as records of certified types.
 
 ## Sets of workflows
 
@@ -161,10 +161,10 @@ between workflows are checked:
 - every table a workflow reads has a writer that stores the columns the
   reader needs, under the same key and in the same store;
 - workflows write cubbies (or a workspace table when the reader is in another
-  agent service). They don't write the memory bank: a curator proposes
-  records and a person accepts them. A workflow that reads with `recall` won't
-  see another workflow's cubby rows until they are accepted. If it needs
-  them now, it reads the table.
+  agent service). They don't write the memory bank: a curator files
+  records of certified types from those rows. A workflow that reads with
+  `recall` won't see another workflow's cubby rows until a curator has filed
+  them. If it needs them now, it reads the table.
 
 Check each row against the code (cubby declarations, migrations, the
 `cubbyQuery`/`cubbyExec` SQL) or `mk vault inspect`, and write
